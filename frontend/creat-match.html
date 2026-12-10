@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1.0">
+        <title>建立約戰｜海大格鬥遊戲社</title>
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+    <body>
+        <header>
+
+            <h1>海大線上約戰系統</h1>
+            <p>線上約戰平台</p>
+
+        </header>
+
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="matches.html">約戰列表</a>
+            <a href="creat-match.html">建立約戰</a>
+            <a href="login.html">登入</a>
+        </nav>
+
+        <main>
+            <section class="create-page">
+            
+                <h2>建立一場新約戰</h2>
+                <p>填寫以下資料，邀請其他玩家一起對戰！</p>
+
+                <form id="match-form">
+
+                    <div class="form-group">
+                        <label for="match-name">約戰名稱</label>
+                        <input 
+                            type="text"
+                            id="match-name"
+                            placeholder="例如:SF6 新手交流"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="game">選擇遊戲</label>
+                        <select id="game" required>
+                            <option value="Street Fighter 6">Street Fighter 6</option>
+                            <option value="TEKKEN 8">TEKKEN 8</option>
+                            <option value="Guilty Gear Strive">Guilty Gear Strive</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="match-date">約戰日期</label>
+                        <input type="date" id="match-date" required>
+                        
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="match-time">開始時間</label>
+                        <input type="time" id="match-time" required>
+                        
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">約戰地點</label>
+                        <select id="location" required>
+                            <option value="海大">海大</option>
+                            <option value="線上">線上</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="max-players">對戰人數</label>
+                        <input 
+                            type="number"
+                            id="max-players"
+                            value="4"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">備註</label>
+                        <textarea
+                            id="description"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="例如：歡迎新手，大家一起練習。"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit">建立約戰</button>
+
+                    <p id="form-message" role="status"></p>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>海洋大學格鬥遊戲社 © 2026</p>
+        </footer>
+
+        <script src="creat-match.js"></script>
+
+    </body>
+</html>

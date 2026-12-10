@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>會員登入 - NTOU Fighting Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <nav class="navbar">
+        <h2>NTOU Fighting Club</h2>
+
+        <div class="nav-links">
+            <a href="index.html">首頁</a>
+            <a href="matches.html">約戰列表</a>
+            <a href="creat-match.html">建立約戰</a>
+            <a href="login.html">會員登入</a>
+        </div>
+    </nav>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <h1>會員登入</h1>
+
+            <p class="login-subtitle">
+                歡迎回到 NTOU Fighting Club
+            </p>
+
+            <form id="login-form">
+
+                <div class="login-input-group">
+                    <label for="username">帳號</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="請輸入帳號"
+                        required
+                    >
+                </div>
+
+                <div class="login-input-group">
+                    <label for="password">密碼</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="請輸入密碼"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    登入
+                </button>
+
+            </form>
+
+            <p class="register-text">
+                還沒有帳號？
+                <a href="register.html">立即註冊</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                返回首頁
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

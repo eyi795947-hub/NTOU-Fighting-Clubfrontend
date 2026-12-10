@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>約戰列表｜海大格鬥遊戲社</title>
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+
+    <body>
+
+        <header>
+
+            <h1>海大格鬥約戰系統</h1>
+            <p>線上約戰平台</p>
+
+        </header>
+
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="matches.html">約戰列表</a>
+            <a href="creat-match.html">建立約戰</a>
+            <a href="login.html">登入</a>
+        </nav>
+
+        <main>
+
+            <section class="match-page">
+
+                <h2>尋找你的下一場對戰</h2>
+                <p>瀏覽目前的格鬥遊戲約戰，尋找志同道合的玩家</p>
+
+                <div class="seach-area">
+
+                    <label for="seach-input">搜尋對戰</label>
+
+                    <input
+
+                        type="text"
+                        id="seach-input"
+                        placeholder="請輸入遊戲名稱或約戰名稱"
+                    >
+
+                </div>
+
+                <div class="match-list" id="match-list">
+
+                    <div class="match-card">
+
+                        <h3>SF6 晚上休閒約戰</h3>
+
+                        <p>遊戲:Street Fighter 6</p>
+                        <p>時間:10/15 19:00</p>
+                        <p>地點：海大</p>
+                        <p>人數:3 / 8</p>
+
+                        <button class="detail-button">
+                            查看詳細資訊
+                        </button>
+
+                    </div>
+
+                    <div class="match-card">
+
+                        <h3>TEKKEN 8 新手交流</h3>
+
+                        <p>遊戲:TEKKEN 8</p>
+                        <p>時間:10/16 18:00</p>
+                        <p>地點：線上</p>
+                        <p>人數:2 / 4</p>
+
+                        <button class="detail-button">
+                            查看詳細資訊
+                        </button>
+
+                    </div>
+
+                    <div class="match-card">
+
+                        <h3>GGST 休閒交流</h3>
+
+                        <p>遊戲:Guilty Gear Strive</p>
+                        <p>時間:10/17 20:00</p>
+                        <p>地點：線上</p>
+                        <p>人數:1 / 4</p>
+
+                        <button class="detail-button">
+                           查看詳細資訊
+                        </button>
+
+                    </div>
+
+                </div>
+                 <p id="no-results" hidden>找不到符合條件的約戰。</p>
+
+            </section>
+            <script src="match.js"></script>
+        </main>
+        
+    </body>
+    
+</html>
