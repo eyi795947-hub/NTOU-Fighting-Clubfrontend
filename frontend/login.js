@@ -1,3 +1,4 @@
+alert("login.js 已載入");
 const form =
 document.getElementById("login-form");
 
