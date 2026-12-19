@@ -1,5 +1,6 @@
 
 
+
 const commands = {
 
     "236": {
@@ -11,8 +12,29 @@ const commands = {
     },
 
     "214": {
-        video: "videos/tatsumaki.mp4"
-    }
+        video: "videos/Tatsumaki-Senpukyaku.mp4"
+    },
+    
+    "236236p": {
+        video: "videos/Shinku-Hadoken.mp4"
+    },
+
+    "214214": {
+        video: "videos/Shin-Hashogeki.mp4"
+    },
+
+    "236236k": {
+        video: "videos/Shin-Shoryuken.mp4"
+    },
+
+    "360": {
+        video: "videos/Screw-Piledriver.mp4"
+    },
+
+    "720": {
+        video: "videos/Bolshoi-Storm-Buster.mp4"
+    },
+
 
 };
 
