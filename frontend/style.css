@@ -110,6 +110,7 @@ button{
 button:hover{
     background-color:#444;
 }
+
 .match-page{
 
     max-width:1000px;
@@ -147,6 +148,7 @@ button:hover{
     font-size: 16px;
     
 }
+
 
 .match-list{
     display:flex;
@@ -379,3 +381,7 @@ button:hover{
 .back-home:hover {
     color: #5865f2;
 }
+
+
+
+

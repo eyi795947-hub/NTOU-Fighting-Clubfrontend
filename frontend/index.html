@@ -69,21 +69,44 @@
                 <div class="match-card">
 
                     <h3>SF6 晚上休閒約戰</h3>
-                    <p>🎮 遊戲：Street Fighter 6</p>
-                    <p>📅 時間：10/10 19:00</p>
+                    <p>🎮 遊戲:Street Fighter 6</p>
+                    <p>📅 時間:10/10 19:00</p>
                     <p>📍 地點：海大</p>
-                    <p>👥 人數：3 / 8</p>
+                    <p>👥 人數:3 / 8</p>
                     <button>查看詳情</button>
 
                 </div>
 
             </section>
 
-        </main>
+            <div class="seach-area">
+
+            <input
+                type="text"
+                id="commandInput"
+                placeholder="輸入招式指令，例如 236"
+            >
+
+            <button onclick="searchCommand()">出招</button>
+
+            </div>
+
+            
+            <video
+                id="moveVideo"
+                width="600"
+                controls="false"
+                playsinline
+            >
+            </video>
+            
+
+            </main>
         <footer>
             <p>記得加入海大格鬥遊戲社</p>
         </footer>
-
+        
+        <script src="index.js"></script>
     </body>
 
 </html>
