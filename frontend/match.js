@@ -1,84 +1,103 @@
-const seachInput=document.getElementById("seach-input");
-const matchList=document.getElementById("match-list");
-const noResults=document.getElementById("no-results");
+const commands = {
 
-let savedMatches=[];
+    "236": {
+        video: "videos/hadouken.mp4"
+    },
 
-try{
-    savedMatches=JSON.parse(
-        localStorage.getItem("ntouMatches")||"[]"
-    )
-    if(!Array.isArray(savedMatches)){
-        savedMatches=[]
+    "623": {
+        video: "videos/shoryuken.mp4"
+    },
+
+    "214": {
+        video: "videos/Tatsumaki-Senpukyaku.mp4"
+    },
+    
+    "236236p": {
+        video: "videos/Shinku-Hadoken.mp4"
+    },
+
+    "214214": {
+        video: "videos/Shin-Hashogeki.mp4"
+    },
+
+    "236236k": {
+        video: "videos/Shin-Shoryuken.mp4"
+    },
+
+    "360": {
+        video: "videos/Screw-Piledriver.mp4"
+    },
+
+    "720": {
+        video: "videos/Bolshoi-Storm-Buster.mp4"
+    },
+
+
+};
+
+
+
+function searchCommand() {
+
+    const input = document.getElementById("commandInput").value.trim();
+
+    const video = document.getElementById("moveVideo");
+
+    if (commands[input]) {
+
+        video.pause();
+
+        video.oncanplay = function() {
+            video.play().catch(function(error) {
+                console.log("播放失敗：", error);
+            });
+        };
+
+        video.onerror = function() {
+            console.log("影片讀取失敗，請檢查影片路徑或格式！");
+            console.log("影片路徑：", video.currentSrc);
+        };
+
+        video.src = commands[input].video;
+
+        video.load();
+
+    } else {
+
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+
     }
-}catch(error){
 
-    savedMatches=[]
 }
-function addText(parent,tagName,text){
-    const element=document.createElement(tagName);
-    element.textContent=text;
-    parent.appendChild(element);
-    return element;
+
+
+document.getElementById("moveVideo").onended = function() {
+    this.pause();
+};
+
+const username =
+sessionStorage.getItem(
+    "username"
+);
+
+if(username){
+
+    const welcome =
+    document.createElement("p");
+
+    welcome.textContent =
+    `歡迎回來 ${username}`;
+
+    welcome.style.fontWeight =
+    "bold";
+
+    welcome.style.textAlign =
+    "center";
+
+    document.body.prepend(
+        welcome
+    );
+
 }
-savedMatches.forEach(function(match){
-    const card=document.createElement("div");
-    card.className="match-card";
-
-    addText(card,"h3",match.name);
-    addText(card,"p","遊戲:"+match.game);
-    addText(card,"p","時間:"+match.date+" "+match.time);
-    addText(card,"p","地點:"+match.location)
-    addText(
-        card,
-        "p",
-        "人數:"+match.currentPlayers+" / "+match.maxPlayers
-    )
-    if(match.description){
-        addText(card,"p","備註:"+match.description)
-    }
-    const detailButton=document.createElement("button")
-    detailButton.textContent="查看詳細資訊";
-    detailButton.addEventListener("click",function() {
-        alert(
-            "約戰名稱：" + match.name +
-            "\n遊戲:" + match.game +
-            "\n日期:" + match.date +
-            "\n時間:" + match.time +
-            "\n地點:" + match.location +
-            "\n目前人數:" + match.currentPlayers +
-            " / " + match.maxPlayers +
-            "\n備註:" + (match.description || "無")
-
-        )
-    })
-    card.appendChild(detailButton);
-    matchList.appendChild(card);
-
-});
-
-const matchCard=document.querySelectorAll(".match-card");
-
-seachInput.addEventListener("input",function(){
-    const keyword=seachInput.value.toLowerCase().trim();
-
-    let visibleconst=0;
-
-    matchCard.forEach(function(card){
-        const matchtext=card.textContent.toLocaleLowerCase();
-
-        if(matchtext.includes(keyword)){
-            card.style.display="";
-            visibleconst++;
-        }else{
-            card.style.display="none";
-        }
-
-    });
-    if(visibleconst==0){
-        noResults.hidden=false;
-    }else{
-        noResults.hidden=true;
-    }
-
-});
