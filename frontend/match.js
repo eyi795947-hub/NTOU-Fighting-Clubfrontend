@@ -83,4 +83,3 @@ seachInput.addEventListener("input",function(){
 
 });
 
-}
